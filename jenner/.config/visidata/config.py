@@ -2,6 +2,9 @@
 
 options.disp_menu = False
 
+#disable alt h which triggers menus, need alt h to move to netrw
+BaseSheet.unbindkey('Alt+h')
+
 #remove message of the day
 options.motd_url = ''
 
