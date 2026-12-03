@@ -40,6 +40,8 @@ set splitright
 set undofile
 set undodir=~/.vim/undodir
 set undolevels=50
+"-stop parentheses highlighting etc
+let g:loaded_matchparen = 1
 
 "insert mode
 "-when move to normal mode move cursor one space
@@ -106,7 +108,7 @@ tnoremap <F2> <C-w>N<C-w>j<C-w>_
 "-run program, discard log, trash unwanted lst, open real log (printto sends log and lst to output dir)
 nnoremap <F3> :w<CR>:call system('jenner -log /dev/null ' . shellescape(expand('%:p')) . '; trash-put ' . shellescape(expand('%:p:r') . '.lst'))<CR>:e %:p:h/output/run_all.log<CR>
 "-show list of open programs
-nnoremap <F5> :call BufSel(".sas")<CR>
+nnoremap <F5> :call BufSel("\.sas")<CR>
 "-close buffer using bbye plugin
 nnoremap <leader>d :Bdelete<CR>
 "-move to previous buffer
@@ -138,8 +140,6 @@ let g:everforest_background = 'soft'
 "-for better performance
 let g:everforest_better_performance = 1
 colorscheme everforest"
-"-stop parentheses highlighting etc
-hi! link MatchParen Normal
 "-make t and f work over multiple lines using vim-sneak
 map f <Plug>Sneak_f
 map F <Plug>Sneak_F
